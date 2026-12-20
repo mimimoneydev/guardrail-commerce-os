@@ -4,6 +4,8 @@
 
 Built for **Stellar Hacks: Full Orbit**. The contract is deployed on **Stellar testnet** with real transaction hashes. Licensed under [MIT](./LICENSE).
 
+**Public repo:** https://github.com/mimimoneydev/guardrail-commerce-os
+
 **Live public demo:** https://wbapp-uuihe1hxzbznb4yhdzsw0g.apps.workbuddy.host/?sharecode=M5XMG5HBO3 — `DEMO_MODE` storefront using seeded real testnet hashes from `deployed.json`.
 
 **Videos**
@@ -217,6 +219,6 @@ Commerce OS ──intent_hash──▶ sign ML-DSA-65 ──▶ authorize_paymen
 - [x] Commerce integration tests and one-command smoke test
 - [x] Security and threat-model section
 - [x] Narrated motion demo with captions and transcript
-- [ ] Public repo push
+- [x] Public repo push
 - [x] Public live URL
 - [ ] DoraHacks submission

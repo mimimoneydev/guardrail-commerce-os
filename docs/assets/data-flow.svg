@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080C19"/><stop offset="1" stop-color="#131D36"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3C7"/></marker>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1400" height="900" fill="url(#bg)"/><rect width="1400" height="900" fill="url(#grid)"/>
+<text x="48" y="58" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#E8ECF8">Data Flow</text>
+<text x="48" y="88" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9AA8C7">How one purchase moves from shopper intent to a verifiable on-chain receipt</text>
+
+<circle cx="98" cy="188" r="20" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2"/>
+<text x="98" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#38BDF8">1</text>
+<rect x="70" y="160" width="270" height="120" rx="14" fill="#121A30" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="160" width="270" height="6" rx="3" fill="#38BDF8"/>
+<text x="90" y="196" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#38BDF8">Intent</text>
+<text x="90" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">voice / text request</text>
+<text x="90" y="241" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">max amount stated</text>
+<circle cx="428" cy="188" r="20" fill="#A78BFA" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="428" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#A78BFA">2</text>
+<rect x="400" y="160" width="270" height="120" rx="14" fill="#121A30" stroke="#A78BFA" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="400" y="160" width="270" height="6" rx="3" fill="#A78BFA"/>
+<text x="420" y="196" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">Planner</text>
+<text x="420" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">LLM or deterministic</text>
+<text x="420" y="241" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">only product_ids + max_amount</text>
+<circle cx="758" cy="188" r="20" fill="#A78BFA" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="758" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#A78BFA">3</text>
+<rect x="730" y="160" width="270" height="120" rx="14" fill="#121A30" stroke="#A78BFA" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="730" y="160" width="270" height="6" rx="3" fill="#A78BFA"/>
+<text x="750" y="196" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">Host Pricing</text>
+<text x="750" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">catalog re-price</text>
+<text x="750" y="241" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">provenance gate</text>
+<circle cx="1088" cy="188" r="20" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2"/>
+<text x="1088" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#38BDF8">4</text>
+<rect x="1060" y="160" width="270" height="120" rx="14" fill="#121A30" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="1060" y="160" width="270" height="6" rx="3" fill="#38BDF8"/>
+<text x="1080" y="196" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#38BDF8">Cart Freeze</text>
+<text x="1080" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">cart hash</text>
+<text x="1080" y="241" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">shopper cap check</text>
+<circle cx="1088" cy="528" r="20" fill="#A78BFA" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="1088" y="534" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#A78BFA">5</text>
+<rect x="1060" y="500" width="270" height="120" rx="14" fill="#121A30" stroke="#A78BFA" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="1060" y="500" width="270" height="6" rx="3" fill="#A78BFA"/>
+<text x="1080" y="536" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">PQ Intent</text>
+<text x="1080" y="562" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">intent_hash</text>
+<text x="1080" y="581" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">ML-DSA-65 signature</text>
+<circle cx="758" cy="528" r="20" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="2"/>
+<text x="758" y="534" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#34D399">6</text>
+<rect x="730" y="500" width="270" height="120" rx="14" fill="#121A30" stroke="#34D399" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="730" y="500" width="270" height="6" rx="3" fill="#34D399"/>
+<text x="750" y="536" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#34D399">Policy Check</text>
+<text x="750" y="562" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">caps · allowlist</text>
+<text x="750" y="581" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">expiry · PQ verify</text>
+<circle cx="428" cy="528" r="20" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="2"/>
+<text x="428" y="534" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FBBF24">7</text>
+<rect x="400" y="500" width="270" height="120" rx="14" fill="#121A30" stroke="#FBBF24" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="400" y="500" width="270" height="6" rx="3" fill="#FBBF24"/>
+<text x="420" y="536" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FBBF24">Settlement</text>
+<text x="420" y="562" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">demo-native-xlm</text>
+<text x="420" y="581" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">optional x402/USDC</text>
+<circle cx="98" cy="528" r="20" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="2"/>
+<text x="98" y="534" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#34D399">8</text>
+<rect x="70" y="500" width="270" height="120" rx="14" fill="#121A30" stroke="#34D399" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="500" width="270" height="6" rx="3" fill="#34D399"/>
+<text x="90" y="536" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#34D399">Receipt</text>
+<text x="90" y="562" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">cart + intent hash</text>
+<text x="90" y="581" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">policy + settlement tx</text>
+<path d="M 340 220 L 400 220" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 670 220 L 730 220" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1000 220 L 1060 220" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1195 280 L 1195 500" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1060 560 L 1000 560" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 730 560 L 670 560" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 400 560 L 340 560" fill="none" stroke="#8FA3C7" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="700" y="730" text-anchor="middle" font-family="Arial" font-size="16" fill="#9AA8C7">Trust boundary: the model sees only product IDs and a cap. The host owns prices and cart. The contract owns money authority.</text>
+<rect x="70" y="770" width="1260" height="70" rx="14" fill="#121A30" stroke="#34D399" stroke-opacity="0.5"/>
+<text x="100" y="800" font-family="Arial" font-size="14" font-weight="700" fill="#34D399">VERIFIABLE OUTPUT</text>
+<text x="100" y="824" font-family="Arial" font-size="13" fill="#E8ECF8">cart hash · intent hash · PQ verification · policy tx · settlement tx · explorer links</text>
+</svg>

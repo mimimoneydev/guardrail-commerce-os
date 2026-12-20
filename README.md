@@ -1,32 +1,128 @@
-# Guardrail
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Guardrail Commerce OS banner" width="100%">
+</p>
 
-**Agent spend control on Stellar, with ML-DSA-65 post-quantum hybrid authorization and a governed Commerce OS.** A human gives an AI agent a scoped spending policy; the agent pays allowlisted merchants within per-call and daily caps, until expiry — and the human can revoke it instantly.
+<h1 align="center">Guardrail Commerce OS</h1>
 
-Built for **Stellar Hacks: Full Orbit**. The contract is deployed on **Stellar testnet** with real transaction hashes. Licensed under [MIT](./LICENSE).
+<p align="center">
+  <b>Agent spend control on Stellar — capped, ML-DSA-65 verified, instantly revocable, and visibly performing in a governed agentic checkout.</b>
+</p>
 
-**Public repo:** https://github.com/mimimoneydev/guardrail-commerce-os
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square"></a>
+  <img alt="Stellar Protocol 30" src="https://img.shields.io/badge/Stellar-Protocol%2030-38bdf8?style=flat-square">
+  <img alt="ML-DSA-65" src="https://img.shields.io/badge/ML--DSA--65-FIPS%20204-a78bfa?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-17%20passing-34d399?style=flat-square">
+  <a href="https://wbapp-uuihe1hxzbznb4yhdzsw0g.apps.workbuddy.host/?sharecode=M5XMG5HBO3"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-DEMO__MODE-fbbf24?style=flat-square"></a>
+</p>
 
-**Live public demo:** https://wbapp-uuihe1hxzbznb4yhdzsw0g.apps.workbuddy.host/?sharecode=M5XMG5HBO3 — `DEMO_MODE` storefront using seeded real testnet hashes from `deployed.json`.
-
-**Videos**
-
-- **Combined 1080p demo:** [`video2/Guardrail-Commerce-Demo.mp4`](./video2/Guardrail-Commerce-Demo.mp4) — 2:05 motion demo of Guardrail + Commerce OS with narration, captions and on-screen action transcript. Transcript: [`video2/transcript.txt`](./video2/transcript.txt). Subtitles: [`video2/subtitles.srt`](./video2/subtitles.srt).
-- **Original demo:** [`video/Guardrail-Demo.mp4`](./video/Guardrail-Demo.mp4) — 97-second motion demo with narration and captions.
+<p align="center">
+  <b>License:</b> MIT — see <a href="LICENSE">LICENSE</a> · <b>Public repo:</b> <a href="https://github.com/mimimoneydev/guardrail-commerce-os">mimimoneydev/guardrail-commerce-os</a>
+</p>
 
 ---
 
-## Guardrail Commerce OS
+## What is Guardrail?
 
-The platform that makes Guardrail visibly perform is included in this repo:
+Guardrail gives an AI agent a scoped spending policy enforced by a Soroban contract on Stellar. A human sets a daily cap, a per-call cap, an allowlisted merchant and an expiry; the owner can revoke the agent instantly. In hybrid mode the agent signs a canonical on-chain intent hash with **ML-DSA-65 (FIPS 204, Protocol 30)**, so the authorization is post-quantum verified on-chain while Stellar transaction signatures remain Ed25519.
 
-- Public demo: https://wbapp-uuihe1hxzbznb4yhdzsw0g.apps.workbuddy.host/?sharecode=M5XMG5HBO3 (`public-demo/`, DEMO_MODE)
-- Storefront: `http://localhost:5174` (`commerce/`)
-- Commerce API: `http://localhost:4100` (`commerce-api/`)
-- Guardrail event API: `http://localhost:4000` (`api/`)
+**Guardrail Commerce OS** turns that wallet into a working product. A shopper speaks or types a request; the model supplies only product IDs and a maximum amount; the host owns catalog truth, pricing, provenance and cart hashing; Guardrail enforces caps and the kill switch before any payment.
 
-It follows the strongest pattern from the PayPal Commerce AI Agent OS, but replaces PayPal with Guardrail: the model supplies only product IDs and a maximum amount; the host owns catalog truth, pricing and provenance; Guardrail owns spend authority, ML-DSA-65 verification and revocation.
+## Who it is for / applicability
 
-The Commerce API also supports an **optional LLM planner** (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`) that is only allowed to return `{ product_ids, max_amount }`. The host validates those IDs against the catalog, re-prices the cart and enforces every cap. Without an LLM key, a deterministic parser is used.
+| User | What Guardrail gives them |
+|---|---|
+| **AI agent developers** | A wallet authority layer that limits what an autonomous agent can spend, where, and for how long. |
+| **Commerce platforms** | A governed checkout where the model never holds prices, credentials or capture authority. |
+| **Marketplaces and API sellers** | x402-compatible paid resources with per-call limits and an instant kill switch. |
+| **Treasury / ops teams** | Revocable delegated spend with on-chain events and explorer-verifiable receipts. |
+| **Wallet and smart-account builders** | A reference pattern for ML-DSA-65 hybrid authorization on Soroban. |
+
+## Features
+
+- **On-chain policy:** daily cap, per-call cap, UTC rollover, merchant allowlist, expiry, pause and revoke.
+- **ML-DSA-65 hybrid mode:** canonical on-chain `intent_hash` + FIPS 204 signature verification inside the contract.
+- **Governed Commerce OS:** host-owned catalog and pricing, provenance gate, immutable cart hash, shopper cap checks, optional LLM planner, JSON order persistence and receipts.
+- **Three cap layers:** tool clamp, host shopper cap, and contract per-call/daily caps.
+- **Kill switch:** owner `revoke` blocks every later payment immediately.
+- **Verifiable receipts:** cart hash, intent hash, PQ verification, policy transaction and settlement transaction with explorer links.
+- **Judge-runnable:** `npm run judge:setup` creates fresh testnet identities, funds them, deploys the contract and registers the PQ key.
+- **No-key fallback:** `DEMO_MODE=true` runs the UI with seeded real testnet hashes, explicitly labeled `DEMO_MODE / seeded-demo`.
+
+---
+
+## Live demo and screenshots
+
+**Live public demo:** https://wbapp-uuihe1hxzbznb4yhdzsw0g.apps.workbuddy.host/?sharecode=M5XMG5HBO3
+
+> The public link runs in `DEMO_MODE` with seeded real testnet transaction hashes. For live transactions, run `npm run judge:setup` locally.
+
+### Storefront
+
+![Guardrail Commerce OS live storefront](docs/assets/screenshots/live-home.png)
+
+### Confirmed purchase with verifiable receipt
+
+![Guardrail Commerce OS confirmed receipt](docs/assets/screenshots/live-receipt.png)
+
+### Host cap rejection
+
+![Guardrail Commerce OS rejected purchase](docs/assets/screenshots/live-rejected.png)
+
+---
+
+## System architecture
+
+The animated diagram shows the authority boundary: the model only emits `product_ids` and `max_amount`; the host owns prices, provenance and the cart; Guardrail owns money authority on Stellar.
+
+![Guardrail system architecture animation](docs/assets/architecture.gif)
+
+<details>
+<summary>Static SVG version</summary>
+
+![Guardrail system architecture](docs/assets/architecture.svg)
+
+</details>
+
+---
+
+## Data flow
+
+One purchase moves from shopper intent to a verifiable on-chain receipt.
+
+![Guardrail data flow animation](docs/assets/data-flow.gif)
+
+<details>
+<summary>Static SVG version</summary>
+
+![Guardrail data flow](docs/assets/data-flow.svg)
+
+</details>
+
+---
+
+## Languages and stack
+
+<p>
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-contract%20%2B%20PQ%20signer-dea584?style=flat-square&logo=rust&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-dashboard%20%2B%20storefront-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-API%20%2B%20agent%20%2B%20scripts-f7df1e?style=flat-square&logo=javascript&logoColor=black">
+  <img alt="Python" src="https://img.shields.io/badge/Python-video%20%2B%20asset%20pipeline-3776ab?style=flat-square&logo=python&logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/CSS-UI%20styling-1572b6?style=flat-square&logo=css3&logoColor=white">
+  <img alt="HTML" src="https://img.shields.io/badge/HTML-entry%20pages-e34f26?style=flat-square&logo=html5&logoColor=white">
+  <img alt="Shell" src="https://img.shields.io/badge/Shell-setup%20%2B%20smoke-4eaa25?style=flat-square&logo=gnubash&logoColor=white">
+</p>
+
+| Language / format | Used for |
+|---|---|
+| **Rust** | Soroban policy contract, ML-DSA-65 verification, PQ signer CLI |
+| **TypeScript** | React dashboard and Commerce OS storefront |
+| **JavaScript** | Guardrail API, Commerce API, agent CLI, setup and smoke scripts |
+| **Python** | Demo video rendering and README asset generation |
+| **CSS / HTML** | Storefront, dashboard and documentation assets |
+| **Shell / Markdown / JSON / SVG** | Setup commands, docs, seeded evidence, diagrams and banners |
+
+Core frameworks: Stellar Protocol 30, Soroban, `@x402/express`, `@x402/stellar`, Express, React, Vite, Node.js, Pillow, FFmpeg.
 
 ---
 
@@ -72,15 +168,13 @@ Buy oracle feed under 0.5 USDC
 
 ### Fastest path — no keys, seeded demo mode
 
-If you only want to inspect the UI without generating keys:
-
 ```bash
 npm run setup
 DEMO_MODE=true npm run commerce-api
 npm run commerce
 ```
 
-`DEMO_MODE=true` uses the seeded real testnet transaction hashes from `deployed.json`. The receipt is explicitly labeled `DEMO_MODE` and `seeded-demo`; no new transaction is submitted.
+`DEMO_MODE=true` uses the seeded real testnet transaction hashes from `deployed.json`. Receipts are explicitly labeled `DEMO_MODE` and `seeded-demo`; no new transaction is submitted.
 
 ### Manual local demo
 
@@ -106,12 +200,12 @@ npm run smoke:live     # checks running API endpoints; runs a demo checkout if D
 
 ## What is implemented
 
-1. **Soroban policy contract** (`contracts/policy`) — per-call cap, daily cap with rollover, merchant allowlist, expiry, pause, revoke, and ML-DSA-65 verification.
-2. **ML-DSA-65 hybrid mode** — the agent signs a canonical payment intent hash with FIPS 204 ML-DSA-65 before the contract authorizes the payment. Network transaction signatures remain Ed25519; the contract adds a quantum-resistant authorization layer.
+1. **Soroban policy contract** (`contracts/policy`) — per-call cap, daily cap with rollover, merchant allowlist, expiry, pause, revoke and ML-DSA-65 verification.
+2. **ML-DSA-65 hybrid mode** — the agent signs a canonical payment intent hash with FIPS 204 ML-DSA-65 before the contract authorizes the payment.
 3. **PQ signer helper** (`tools/pq-signer`) — Rust CLI for key generation and deterministic ML-DSA-65 signing.
-4. **Paid API** (`api`) — Express endpoint protected by real x402 middleware (`@x402/express` + `@x402/stellar`), event feed, and revoke endpoint.
+4. **Paid API** (`api`) — Express endpoint protected by real x402 middleware (`@x402/express` + `@x402/stellar`), event feed and revoke endpoint.
 5. **Agent CLI** (`agent`) — obtains the on-chain intent hash, signs it with ML-DSA-65, calls `authorize_payment_pq`, then calls the paid API.
-6. **Dashboard** (`app`) — metrics, PQ status, decision timeline with explorer links, and a working revoke button.
+6. **Dashboard** (`app`) — metrics, PQ status, decision timeline with explorer links and a working revoke button.
 7. **Commerce OS** (`commerce/` + `commerce-api/`) — governed checkout, host-owned pricing, provenance gate, immutable cart hash, optional LLM planner, JSON order persistence, receipts and settlement.
 8. **Tests** — 10 contract tests and 7 commerce integration tests.
 
@@ -144,18 +238,24 @@ The canonical intent is produced **on-chain** by `intent_hash(agent, merchant, a
 
 | Threat | Mitigation |
 |---|---|
-| **Replay** | `intent_hash` binds agent, merchant, amount, reference, policy expiry and contract ID. A signature for one payment cannot authorize another. |
-| **Tampered cart** | The host re-prices from its own catalog and hashes the frozen cart. Client-supplied prices are ignored. |
-| **Prompt-injected SKU** | The provenance gate accepts only product IDs present in the current catalog. Unknown IDs are dropped. |
-| **Over-cap purchase** | Three layers: tool-level clamp, host shopper cap, and on-chain per-call/daily caps. |
-| **Wrong merchant** | The contract compares the merchant against the policy allowlist. |
-| **Expired policy** | The contract checks `ledger.timestamp() < expires_at`. |
-| **Revoked agent** | Owner calls `revoke`; all subsequent `authorize_payment` and `authorize_payment_pq` calls fail with `Error #4`. |
-| **PQ key missing** | `authorize_payment_pq` returns `Error #10`; the classic path does not verify a PQ signature. |
-| **Model holding credentials** | The model never receives prices, payment credentials, or signing keys. Only product IDs and `max_amount` cross the boundary. |
-| **Duplicate checkout retries** | Order IDs are unique and persisted; the demo does not yet implement full idempotency keys — see limitations. |
+| **Replay** | `intent_hash` binds agent, merchant, amount, reference, policy expiry and contract ID. |
+| **Tampered cart** | Host re-prices from its own catalog and hashes the frozen cart. Client prices are ignored. |
+| **Prompt-injected SKU** | Provenance gate accepts only product IDs present in the current catalog. Unknown IDs are dropped. |
+| **Over-cap purchase** | Three layers: tool clamp, host shopper cap, and on-chain per-call/daily caps. |
+| **Wrong merchant** | Contract compares the merchant against the policy allowlist. |
+| **Expired policy** | Contract checks `ledger.timestamp() < expires_at`. |
+| **Revoked agent** | Owner `revoke` makes all later authorization calls fail with `Error #4`. |
+| **PQ key missing** | `authorize_payment_pq` returns `Error #10`. |
+| **Model holding credentials** | Model receives only product IDs and `max_amount`; never prices, credentials or signing keys. |
 
 Known limitations: testnet only, `ml-dsa` crate is not independently audited, the demo catalog is not a live merchant catalog, and the Commerce OS does not yet implement PayPal-style webhook reconciliation or multi-tenant isolation.
+
+---
+
+## Demo videos
+
+- **Combined 1080p demo:** [`video2/Guardrail-Commerce-Demo.mp4`](./video2/Guardrail-Commerce-Demo.mp4) — 2:05 motion demo of Guardrail + Commerce OS with narration, captions and on-screen action transcript. Transcript: [`video2/transcript.txt`](./video2/transcript.txt). Subtitles: [`video2/subtitles.srt`](./video2/subtitles.srt).
+- **Original demo:** [`video/Guardrail-Demo.mp4`](./video/Guardrail-Demo.mp4) — 97-second motion demo with narration and captions.
 
 ---
 
@@ -187,38 +287,35 @@ All IDs and hashes are in [`deployed.json`](./deployed.json).
 
 ---
 
-## Architecture
+## Summary — section map
 
-```
-Owner CLI ──set_policy / set_pq_key / revoke──▶ GuardrailPolicy contract
-                                                   │ events
-                                                   ▼
-Commerce OS ──intent_hash──▶ sign ML-DSA-65 ──▶ authorize_payment_pq
-     │                                             │
-     ├── host pricing / provenance / cart hash     ├── policy tx
-     └── testnet settlement (demo-native-xlm) ─────┘
-```
+<table>
+  <tr>
+    <td><img alt="Overview" src="https://img.shields.io/badge/OVERVIEW-38BDF8?style=for-the-badge"></td>
+    <td>What Guardrail is, who it is for, and the applicability table.</td>
+  </tr>
+  <tr>
+    <td><img alt="Architecture" src="https://img.shields.io/badge/ARCHITECTURE-A78BFA?style=for-the-badge"></td>
+    <td>Animated system architecture, trust boundaries, static SVG and data flow.</td>
+  </tr>
+  <tr>
+    <td><img alt="Live demo" src="https://img.shields.io/badge/LIVE_DEMO-FBBF24?style=for-the-badge"></td>
+    <td>Public DEMO_MODE storefront, screenshots, receipt and rejection proof.</td>
+  </tr>
+  <tr>
+    <td><img alt="Security" src="https://img.shields.io/badge/SECURITY-34D399?style=for-the-badge"></td>
+    <td>Threat model, replay protection, cart tampering, caps, revoke and PQ key rules.</td>
+  </tr>
+  <tr>
+    <td><img alt="Run" src="https://img.shields.io/badge/RUN_IT-FB7185?style=for-the-badge"></td>
+    <td>Judge quick start, fresh testnet setup, DEMO_MODE and smoke tests.</td>
+  </tr>
+  <tr>
+    <td><img alt="Proof" src="https://img.shields.io/badge/ON-CHAIN_PROOF-22C55E?style=for-the-badge"></td>
+    <td>Contract ID, representative transaction hashes and explorer links.</td>
+  </tr>
+</table>
 
----
-
-## Judging map
-
-| Criterion | How this addresses it |
-|---|---|
-| Working product (30) | Deployed contract, 17 automated tests, judge:setup, API, agent CLI, dashboard, Commerce OS, real tx hashes |
-| Innovation (25) | Protocol 30 ML-DSA-65 hybrid agent authorization with on-chain intent hash |
-| Market fit (25) | Real risk: AI agents with payment authority need caps, provenance and kill switches |
-| Code quality (20) | Small auditable contract, explicit errors, events, threat model, tests, docs, no secrets |
-
-## Submission checklist
-
-- [x] Full source and README
-- [x] MIT license
-- [x] `judge:setup` for a fresh testnet deployment
-- [x] `DEMO_MODE=true` fallback with seeded real testnet hashes
-- [x] Commerce integration tests and one-command smoke test
-- [x] Security and threat-model section
-- [x] Narrated motion demo with captions and transcript
-- [x] Public repo push
-- [x] Public live URL
-- [ ] DoraHacks submission
+<p align="center">
+  <b>Guardrail Commerce OS</b> · Capped · quantum-verified · revocable · built for Stellar Hacks: Full Orbit
+</p>

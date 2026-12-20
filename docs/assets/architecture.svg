@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080C19"/><stop offset="1" stop-color="#131D36"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3C7"/></marker>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1400" height="920" fill="url(#bg)"/><rect width="1400" height="920" fill="url(#grid)"/>
+<text x="48" y="58" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#E8ECF8">System Architecture</text>
+<text x="48" y="88" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9AA8C7">Guardrail Commerce OS · trust boundaries, wallet authority and Stellar settlement</text>
+
+<rect x="70" y="150" width="420" height="100" rx="14" fill="#121A30" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="150" width="420" height="6" rx="3" fill="#38BDF8"/>
+<text x="90" y="186" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#38BDF8">Shopper / Voice UI</text>
+<text x="90" y="212" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">voice or text intent</text>
+<text x="90" y="231" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">max_amount only</text>
+<rect x="70" y="320" width="420" height="170" rx="14" fill="#121A30" stroke="#A78BFA" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="320" width="420" height="6" rx="3" fill="#A78BFA"/>
+<text x="90" y="356" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">Commerce OS Host</text>
+<text x="90" y="378" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9AA8C7">the model never sees prices or credentials</text>
+<text x="90" y="406" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">catalog truth · host pricing</text>
+<text x="90" y="425" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">provenance gate · cart hash</text>
+<text x="90" y="444" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">optional LLM planner boundary</text>
+<text x="90" y="463" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">receipt + order store</text>
+<rect x="70" y="560" width="420" height="130" rx="14" fill="#121A30" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="560" width="420" height="6" rx="3" fill="#38BDF8"/>
+<text x="90" y="596" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#38BDF8">Agent CLI + Planner</text>
+<text x="90" y="622" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">product_ids + max_amount</text>
+<text x="90" y="641" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">intent_hash lookup</text>
+<text x="90" y="660" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">authorize_payment_pq</text>
+<rect x="70" y="750" width="420" height="100" rx="14" fill="#121A30" stroke="#A78BFA" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="70" y="750" width="420" height="6" rx="3" fill="#A78BFA"/>
+<text x="90" y="786" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">ML-DSA-65 Signer</text>
+<text x="90" y="812" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">FIPS 204 · context guardrail-v1</text>
+<text x="90" y="831" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">local secret key</text>
+<rect x="900" y="150" width="430" height="100" rx="14" fill="#121A30" stroke="#FBBF24" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="900" y="150" width="430" height="6" rx="3" fill="#FBBF24"/>
+<text x="920" y="186" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FBBF24">Owner Dashboard</text>
+<text x="920" y="212" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">policy status · timeline</text>
+<text x="920" y="231" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">one-click revoke</text>
+<rect x="900" y="320" width="430" height="190" rx="14" fill="#121A30" stroke="#34D399" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="900" y="320" width="430" height="6" rx="3" fill="#34D399"/>
+<text x="920" y="356" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#34D399">GuardrailPolicy Contract</text>
+<text x="920" y="378" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9AA8C7">Soroban · Stellar testnet</text>
+<text x="920" y="406" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">per-call cap · daily cap · rollover</text>
+<text x="920" y="425" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">merchant allowlist · expiry · pause</text>
+<text x="920" y="444" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">revoke kill switch</text>
+<text x="920" y="463" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">ml_dsa_65_verify on-chain</text>
+<rect x="900" y="570" width="430" height="100" rx="14" fill="#121A30" stroke="#FBBF24" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="900" y="570" width="430" height="6" rx="3" fill="#FBBF24"/>
+<text x="920" y="606" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FBBF24">Settlement Rail</text>
+<text x="920" y="632" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">demo-native-xlm · real testnet XLM</text>
+<text x="920" y="651" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">optional x402/USDC with facilitator</text>
+<rect x="900" y="740" width="430" height="120" rx="14" fill="#121A30" stroke="#34D399" stroke-opacity="0.75" stroke-width="2"/>
+<rect x="900" y="740" width="430" height="6" rx="3" fill="#34D399"/>
+<text x="920" y="776" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#34D399">Guardrail API / Event Feed</text>
+<text x="920" y="802" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">events · explorer links</text>
+<text x="920" y="821" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#E8ECF8">x402 paid resource (optional)</text>
+<path d="M 280 250 L 280 320" fill="none" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="180" y="262" width="100" height="22" rx="6" fill="#0B1020" stroke="#38BDF8" stroke-opacity="0.45"/>
+<text x="230" y="277" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">intent</text>
+<path d="M 280 490 L 280 560" fill="none" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="150" y="508" width="100" height="22" rx="6" fill="#0B1020" stroke="#38BDF8" stroke-opacity="0.45"/>
+<text x="200" y="523" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">product_ids + max_amount</text>
+<path d="M 280 690 L 280 750" fill="none" stroke="#A78BFA" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="180" y="702" width="100" height="22" rx="6" fill="#0B1020" stroke="#A78BFA" stroke-opacity="0.45"/>
+<text x="230" y="717" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">intent_hash</text>
+<path d="M 490 800 L 700 800 L 700 415 L 900 415" fill="none" stroke="#A78BFA" stroke-opacity="0.85" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="500" y="774" width="390" height="22" rx="6" fill="#0B1020" stroke="#A78BFA" stroke-opacity="0.45"/>
+<text x="695" y="789" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">ML-DSA-65 signature → authorize_payment_pq</text>
+<path d="M 1115 250 L 1115 320" fill="none" stroke="#FBBF24" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="990" y="262" width="100" height="22" rx="6" fill="#0B1020" stroke="#FBBF24" stroke-opacity="0.45"/>
+<text x="1040" y="277" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">set_policy / revoke</text>
+<path d="M 1115 510 L 1115 570" fill="none" stroke="#FBBF24" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1000" y="522" width="100" height="22" rx="6" fill="#0B1020" stroke="#FBBF24" stroke-opacity="0.45"/>
+<text x="1050" y="537" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">authorized payment</text>
+<path d="M 1330 415 L 1365 415 L 1365 800 L 1330 800" fill="none" stroke="#34D399" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="1374" y="610" transform="rotate(-90 1374 610)" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">events</text>
+<path d="M 900 800 L 850 800 L 850 200 L 900 200" fill="none" stroke="#34D399" stroke-opacity="0.8" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="838" y="500" transform="rotate(-90 838 500)" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9AA8C7">live status</text>
+</svg>

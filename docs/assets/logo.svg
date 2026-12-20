@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+<rect width="180" height="180" rx="34" fill="#0B1020"/>
+<path d="M90 22 L148 44 V92 C148 128 122 152 90 164 C58 152 32 128 32 92 V44 Z" fill="#101A33" stroke="#38BDF8" stroke-width="4"/>
+<path d="M90 46 L124 59 V92 C124 116 109 132 90 142 C71 132 56 116 56 92 V59 Z" fill="none" stroke="#A78BFA" stroke-width="2"/>
+<text x="90" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" fill="#E8ECF8">G</text>
+</svg>

@@ -1,0 +1,9 @@
+[package]
+name = "pq-signer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+hex = "0.4"
+ml-dsa = { version = "0.1.3", features = ["getrandom"] }

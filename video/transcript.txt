@@ -1,0 +1,26 @@
+[00:00:00] Guardrail
+Guardrail is agent spend control on Stellar. It lets a human give an AI agent a limited budget, then revoke it instantly.
+
+[00:00:08] The problem
+The problem is simple. Agents can hold wallets, but a leaked key or a bad prompt can drain funds. Stellar transaction signatures stay Ed25519, so Guardrail adds a policy layer inside a Soroban contract.
+
+[00:00:24] Policy setup
+The owner deploys the policy contract and sets a five USDC daily cap, a two USDC per-call cap, an allowlisted merchant, and an expiry.
+
+[00:00:33] Canonical intent
+When the agent needs a paid API, it first asks the contract for the canonical intent hash. That hash binds the agent, merchant, amount, reference, expiry and contract ID.
+
+[00:00:45] ML-DSA-65
+The agent signs that hash with ML-DSA-65, a post-quantum FIPS 204 algorithm introduced to Soroban in Protocol 30. The contract verifies it on-chain.
+
+[00:00:57] Authorize and pay
+Only after the quantum-safe check passes does the policy apply its normal caps and allowlist. Then the agent pays the x402 endpoint in USDC.
+
+[00:01:07] Verifiable activity
+Every decision is emitted as an event. The dashboard shows the remaining budget, transaction hashes and a live timeline.
+
+[00:01:16] Cap enforced
+If the agent tries to exceed the daily cap, the contract rejects it during simulation. No transaction is submitted.
+
+[00:01:24] Kill switch
+And the kill switch is instant. The owner revokes the agent; the next request fails with error four. Guardrail is capped, quantum-verified, revocable agent spend on Stellar.

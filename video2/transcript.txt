@@ -1,0 +1,55 @@
+[00:00:00] Guardrail Commerce OS
+ON SCREEN: Opening title and live status
+This is Guardrail Commerce OS: an agentic checkout where a wallet, not the model, owns payment authority.
+
+[00:00:06] The shopper speaks
+ON SCREEN: Cursor selects Speak; voice command appears in chat
+The shopper says: buy a Reflector price feed under half a US C. The command appears in the chat.
+
+[00:00:14] Authority boundary
+ON SCREEN: Three panes slide in: model, host and Guardrail
+The model only supplies product IDs and a maximum amount. The host owns pricing and provenance. Guardrail owns the money boundary.
+
+[00:00:24] Catalog selection
+ON SCREEN: Cursor highlights the Reflector price feed card
+The catalog returns a single verified product. Its price comes from the host, never from the model.
+
+[00:00:32] Provenance and cart hash
+ON SCREEN: Product ID passes the gate; cart hash is computed
+A session provenance gate checks the product ID. The host freezes the cart and computes a hash, so the bundle cannot change later.
+
+[00:00:41] Shopper cap
+ON SCREEN: Cart total is compared against the shopper cap
+The cart totals zero point one credits, below the shopper's authorized cap. The purchase continues.
+
+[00:00:49] Guardrail intent hash
+ON SCREEN: Fields flow into intent_hash and produce a digest
+Guardrail builds a canonical intent: agent, merchant, amount, reference, expiry and contract. The result is an on-chain SHA-256 hash.
+
+[00:01:00] ML-DSA-65
+ON SCREEN: Signature bytes flow into the contract and verify
+The agent signs that hash with M L D S A sixty-five, the post-quantum algorithm added in Protocol thirty. The Soroban contract verifies it on-chain.
+
+[00:01:10] Policy authorization
+ON SCREEN: authorize_payment_pq succeeds; policy transaction appears
+Only then do the caps and allowlist apply. Authorization succeeds and the policy transaction is recorded on Stellar testnet.
+
+[00:01:19] Settlement
+ON SCREEN: Payment packet moves from agent wallet to merchant
+The wallet settles the order with a real testnet payment. The merchant receives the funds; the model never held credentials.
+
+[00:01:28] Verifiable receipt
+ON SCREEN: Receipt reveals cart hash, PQ badge and explorer links
+The receipt shows everything a judge needs: cart hash, intent hash, quantum verification, policy transaction and payment transaction.
+
+[00:01:36] Host cap rejection
+ON SCREEN: Voice request exceeds cap; red rejection banner
+Now the shopper asks for an audit under zero point one credits. The host rejects it before any payment authority is created.
+
+[00:01:45] On-chain cap rejection
+ON SCREEN: Cart exceeds per-call cap; contract rejects with error seven
+When a cart exceeds the on-chain per-call cap, Guardrail rejects it during simulation. No transaction is submitted.
+
+[00:01:54] Kill switch
+ON SCREEN: Owner revokes the agent; agent node turns gray; closing title
+Finally, the owner revokes the agent. The next request fails instantly. Guardrail is capped, quantum-verified and revocable agent spend on Stellar.

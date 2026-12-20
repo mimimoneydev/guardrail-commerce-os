@@ -1,0 +1,145 @@
+{
+  "total": 125.148,
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 6.624,
+      "duration": 6.624,
+      "title": "Guardrail Commerce OS",
+      "subtitle": "Agentic checkout with on-chain authority",
+      "action": "Opening title and live status",
+      "narration": "This is Guardrail Commerce OS: an agentic checkout where a wallet, not the model, owns payment authority."
+    },
+    {
+      "index": 2,
+      "start": 6.9239999999999995,
+      "end": 14.34,
+      "duration": 7.416,
+      "title": "The shopper speaks",
+      "subtitle": "Voice to agent intent",
+      "action": "Cursor selects Speak; voice command appears in chat",
+      "narration": "The shopper says: buy a Reflector price feed under half a US C. The command appears in the chat."
+    },
+    {
+      "index": 3,
+      "start": 14.64,
+      "end": 24.552,
+      "duration": 9.912,
+      "title": "Authority boundary",
+      "subtitle": "Model, host and wallet separated",
+      "action": "Three panes slide in: model, host and Guardrail",
+      "narration": "The model only supplies product IDs and a maximum amount. The host owns pricing and provenance. Guardrail owns the money boundary."
+    },
+    {
+      "index": 4,
+      "start": 24.852,
+      "end": 32.34,
+      "duration": 7.488,
+      "title": "Catalog selection",
+      "subtitle": "Host-owned product truth",
+      "action": "Cursor highlights the Reflector price feed card",
+      "narration": "The catalog returns a single verified product. Its price comes from the host, never from the model."
+    },
+    {
+      "index": 5,
+      "start": 32.64,
+      "end": 41.352000000000004,
+      "duration": 8.712,
+      "title": "Provenance and cart hash",
+      "subtitle": "Freeze the cart before payment",
+      "action": "Product ID passes the gate; cart hash is computed",
+      "narration": "A session provenance gate checks the product ID. The host freezes the cart and computes a hash, so the bundle cannot change later."
+    },
+    {
+      "index": 6,
+      "start": 41.652,
+      "end": 48.996,
+      "duration": 7.344,
+      "title": "Shopper cap",
+      "subtitle": "Zero point ten below zero point fifty",
+      "action": "Cart total is compared against the shopper cap",
+      "narration": "The cart totals zero point one credits, below the shopper's authorized cap. The purchase continues."
+    },
+    {
+      "index": 7,
+      "start": 49.296,
+      "end": 60.048,
+      "duration": 10.752,
+      "title": "Guardrail intent hash",
+      "subtitle": "Bind every payment field",
+      "action": "Fields flow into intent_hash and produce a digest",
+      "narration": "Guardrail builds a canonical intent: agent, merchant, amount, reference, expiry and contract. The result is an on-chain SHA-256 hash."
+    },
+    {
+      "index": 8,
+      "start": 60.348,
+      "end": 70.596,
+      "duration": 10.248,
+      "title": "ML-DSA-65",
+      "subtitle": "Post-quantum authorization",
+      "action": "Signature bytes flow into the contract and verify",
+      "narration": "The agent signs that hash with M L D S A sixty-five, the post-quantum algorithm added in Protocol thirty. The Soroban contract verifies it on-chain."
+    },
+    {
+      "index": 9,
+      "start": 70.896,
+      "end": 79.632,
+      "duration": 8.736,
+      "title": "Policy authorization",
+      "subtitle": "Caps and allowlist applied on-chain",
+      "action": "authorize_payment_pq succeeds; policy transaction appears",
+      "narration": "Only then do the caps and allowlist apply. Authorization succeeds and the policy transaction is recorded on Stellar testnet."
+    },
+    {
+      "index": 10,
+      "start": 79.932,
+      "end": 88.116,
+      "duration": 8.184,
+      "title": "Settlement",
+      "subtitle": "Wallet pays the merchant",
+      "action": "Payment packet moves from agent wallet to merchant",
+      "narration": "The wallet settles the order with a real testnet payment. The merchant receives the funds; the model never held credentials."
+    },
+    {
+      "index": 11,
+      "start": 88.416,
+      "end": 96.6,
+      "duration": 8.184,
+      "title": "Verifiable receipt",
+      "subtitle": "Every claim linked to a hash",
+      "action": "Receipt reveals cart hash, PQ badge and explorer links",
+      "narration": "The receipt shows everything a judge needs: cart hash, intent hash, quantum verification, policy transaction and payment transaction."
+    },
+    {
+      "index": 12,
+      "start": 96.89999999999999,
+      "end": 105.3,
+      "duration": 8.4,
+      "title": "Host cap rejection",
+      "subtitle": "Refused before authority exists",
+      "action": "Voice request exceeds cap; red rejection banner",
+      "narration": "Now the shopper asks for an audit under zero point one credits. The host rejects it before any payment authority is created."
+    },
+    {
+      "index": 13,
+      "start": 105.6,
+      "end": 113.80799999999999,
+      "duration": 8.208,
+      "title": "On-chain cap rejection",
+      "subtitle": "Contract blocks oversized cart",
+      "action": "Cart exceeds per-call cap; contract rejects with error seven",
+      "narration": "When a cart exceeds the on-chain per-call cap, Guardrail rejects it during simulation. No transaction is submitted."
+    },
+    {
+      "index": 14,
+      "start": 114.10799999999999,
+      "end": 125.148,
+      "duration": 11.04,
+      "title": "Kill switch",
+      "subtitle": "Capped, quantum-verified and revocable",
+      "action": "Owner revokes the agent; agent node turns gray; closing title",
+      "narration": "Finally, the owner revokes the agent. The next request fails instantly. Guardrail is capped, quantum-verified and revocable agent spend on Stellar."
+    }
+  ]
+}

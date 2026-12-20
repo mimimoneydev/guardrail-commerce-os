@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Guardrail",
+    "subtitle": "Agent spend control on Stellar",
+    "narration": "Guardrail is agent spend control on Stellar. It lets a human give an AI agent a limited budget, then revoke it instantly."
+  },
+  {
+    "title": "The problem",
+    "subtitle": "Agents with wallets need guardrails",
+    "narration": "The problem is simple. Agents can hold wallets, but a leaked key or a bad prompt can drain funds. Stellar transaction signatures stay Ed25519, so Guardrail adds a policy layer inside a Soroban contract."
+  },
+  {
+    "title": "Policy setup",
+    "subtitle": "5 USDC per day · 2 USDC per call",
+    "narration": "The owner deploys the policy contract and sets a five USDC daily cap, a two USDC per-call cap, an allowlisted merchant, and an expiry."
+  },
+  {
+    "title": "Canonical intent",
+    "subtitle": "Bind agent, merchant, amount and contract",
+    "narration": "When the agent needs a paid API, it first asks the contract for the canonical intent hash. That hash binds the agent, merchant, amount, reference, expiry and contract ID."
+  },
+  {
+    "title": "ML-DSA-65",
+    "subtitle": "Post-quantum authorization · Protocol 30",
+    "narration": "The agent signs that hash with ML-DSA-65, a post-quantum FIPS 204 algorithm introduced to Soroban in Protocol 30. The contract verifies it on-chain."
+  },
+  {
+    "title": "Authorize and pay",
+    "subtitle": "Policy check, then x402 USDC payment",
+    "narration": "Only after the quantum-safe check passes does the policy apply its normal caps and allowlist. Then the agent pays the x402 endpoint in USDC."
+  },
+  {
+    "title": "Verifiable activity",
+    "subtitle": "Events, hashes and live budget",
+    "narration": "Every decision is emitted as an event. The dashboard shows the remaining budget, transaction hashes and a live timeline."
+  },
+  {
+    "title": "Cap enforced",
+    "subtitle": "Blocked before submission",
+    "narration": "If the agent tries to exceed the daily cap, the contract rejects it during simulation. No transaction is submitted."
+  },
+  {
+    "title": "Kill switch",
+    "subtitle": "Capped · quantum-verified · revocable",
+    "narration": "And the kill switch is instant. The owner revokes the agent; the next request fails with error four. Guardrail is capped, quantum-verified, revocable agent spend on Stellar."
+  }
+]

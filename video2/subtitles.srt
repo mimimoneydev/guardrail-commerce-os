@@ -1,0 +1,111 @@
+1
+00:00:00,000 --> 00:00:06,624
+This is Guardrail Commerce OS: an agentic checkout where a wallet, not the model, owns payment authority.
+
+2
+00:00:06,924 --> 00:00:11,842
+The shopper says: buy a Reflector price feed under half a US C.
+
+3
+00:00:11,842 --> 00:00:14,340
+The command appears in the chat.
+
+4
+00:00:14,640 --> 00:00:19,054
+The model only supplies product IDs and a maximum amount.
+
+5
+00:00:19,054 --> 00:00:21,919
+The host owns pricing and provenance.
+
+6
+00:00:21,919 --> 00:00:24,552
+Guardrail owns the money boundary.
+
+7
+00:00:24,852 --> 00:00:28,367
+The catalog returns a single verified product.
+
+8
+00:00:28,367 --> 00:00:32,340
+Its price comes from the host, never from the model.
+
+9
+00:00:32,640 --> 00:00:35,882
+A session provenance gate checks the product ID.
+
+10
+00:00:35,882 --> 00:00:41,352
+The host freezes the cart and computes a hash, so the bundle cannot change later.
+
+11
+00:00:41,652 --> 00:00:47,272
+The cart totals zero point one credits, below the shopper's authorized cap.
+
+12
+00:00:47,272 --> 00:00:48,996
+The purchase continues.
+
+13
+00:00:49,296 --> 00:00:56,871
+Guardrail builds a canonical intent: agent, merchant, amount, reference, expiry and contract.
+
+14
+00:00:56,871 --> 00:01:00,048
+The result is an on-chain SHA-256 hash.
+
+15
+00:01:00,348 --> 00:01:07,668
+The agent signs that hash with M L D S A sixty-five, the post-quantum algorithm added in Protocol thirty.
+
+16
+00:01:07,668 --> 00:01:10,596
+The Soroban contract verifies it on-chain.
+
+17
+00:01:10,896 --> 00:01:13,879
+Only then do the caps and allowlist apply.
+
+18
+00:01:13,879 --> 00:01:19,632
+Authorization succeeds and the policy transaction is recorded on Stellar testnet.
+
+19
+00:01:19,932 --> 00:01:23,725
+The wallet settles the order with a real testnet payment.
+
+20
+00:01:23,725 --> 00:01:28,116
+The merchant receives the funds; the model never held credentials.
+
+21
+00:01:28,416 --> 00:01:36,600
+The receipt shows everything a judge needs: cart hash, intent hash, quantum verification, policy transaction and payment transaction.
+
+22
+00:01:36,900 --> 00:01:41,202
+Now the shopper asks for an audit under zero point one credits.
+
+23
+00:01:41,202 --> 00:01:45,300
+The host rejects it before any payment authority is created.
+
+24
+00:01:45,600 --> 00:01:51,792
+When a cart exceeds the on-chain per-call cap, Guardrail rejects it during simulation.
+
+25
+00:01:51,792 --> 00:01:53,808
+No transaction is submitted.
+
+26
+00:01:54,108 --> 00:01:56,925
+Finally, the owner revokes the agent.
+
+27
+00:01:56,925 --> 00:01:59,438
+The next request fails instantly.
+
+28
+00:01:59,438 --> 00:02:05,148
+Guardrail is capped, quantum-verified and revocable agent spend on Stellar.

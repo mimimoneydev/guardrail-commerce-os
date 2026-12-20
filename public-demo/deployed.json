@@ -1,0 +1,41 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CC2CMN7RZUXMYT4T5TVGDQY7KOOVAVJHQKWGFC2MKMUXKLDDD5DPK34C",
+  "wasmHash": "7ce4fcefdde55a70548689f399a84db00711fd1ab66db9431214e5d38c480ff5",
+  "ownerAddress": "GC4RX2NBSWN7DKGUFQVJDS4BTA247H4J22K6NTHEZDNZ2CIB7LDNGT3N",
+  "agentAddress": "GDC5V4VR7CXNUSYCSB4WXVUOY6YHTXKY5TLXBI6Z7EXPFGBHBTRJWUHP",
+  "merchantAddress": "GBBXU6LS4IT3G6VETLG5ZF7VUQYW2T3KTZCQMK5OCNLQ5HWRF6V5J4KR",
+  "pqPublicKeyFile": "pq-public.hex",
+  "pqAlgorithm": "ML-DSA-65 (FIPS 204), context guardrail-v1",
+  "dailyCap": 50000000,
+  "perTxCap": 20000000,
+  "expiresAt": 1798352561,
+  "transactions": {
+    "deploy": "8798143d8c1f99cce907589ea9bac0b6f8a97d1845fd82aaa9cf01b439e8fe25",
+    "setPolicy": "5b766767053a50b4fad85ac678a5d70c99c8c63247e5140363df1aef677a2684",
+    "setPqKey": "8b1af08589caab562d44baf589bc11458a874432ddb8fa51ca93064cfa056368",
+    "pqAuth": "799581b311ae63e9e048c5230e296f14db2ca1e660a507fa508c2a8e650ace26",
+    "revoke": "c25c254e5ceed16908b7984c15fb7465664c77b4835cb85c728e0d78a5657822",
+    "restore": "4409d8a27dc114f0425606338d9d4b220359c1460686761e668fb0476e739632",
+    "pqAuthLatest": "de93d143207228641441347d28c6a66b0e492149cd508949e6c3c29f9f2c57de",
+    "finalRevoke": "80239a6c94f19622d7df4ce33210523cfd149454a39128b57db5553c90ace9b5",
+    "commerceRestore": "6bb54af7e1118a90799dc0acb00e794b115a37a2dc68b10094e91d92ee93906a",
+    "commercePolicyTx": "5609473715175fab88482d5a33e78bc4e2cc9b357c873f0fdb44c94de76fed70",
+    "commerceSettlementTx": "25029d3976644c09f7c137fe004d64ba2cdef37e277a698a31a2136d3050843d"
+  },
+  "seedEvents": [
+    { "kind": "policy", "label": "Policy created: 5 USDC/day, 2 USDC per call", "amount": 0, "tx": "5b766767053a50b4fad85ac678a5d70c99c8c63247e5140363df1aef677a2684", "time": "setup" },
+    { "kind": "pqset", "label": "ML-DSA-65 public key registered", "amount": 0, "tx": "8b1af08589caab562d44baf589bc11458a874432ddb8fa51ca93064cfa056368", "time": "setup" },
+    { "kind": "pq_auth", "label": "PQ-verified API request pq1", "amount": 1000000, "tx": "799581b311ae63e9e048c5230e296f14db2ca1e660a507fa508c2a8e650ace26", "time": "setup" },
+    { "kind": "revoke", "label": "Owner revoked the agent", "amount": 0, "tx": "c25c254e5ceed16908b7984c15fb7465664c77b4835cb85c728e0d78a5657822", "time": "setup" },
+    { "kind": "blocked", "label": "Revoked PQ agent blocked on request pq2", "amount": 1000000, "tx": null, "time": "setup" },
+    { "kind": "policy", "label": "Fresh policy granted for final demo", "amount": 0, "tx": "4409d8a27dc114f0425606338d9d4b220359c1460686761e668fb0476e739632", "time": "setup" },
+    { "kind": "pq_auth", "label": "PQ-verified API request pq3", "amount": 1000000, "tx": "de93d143207228641441347d28c6a66b0e492149cd508949e6c3c29f9f2c57de", "time": "setup" },
+    { "kind": "revoke", "label": "Final revocation after demo", "amount": 0, "tx": "80239a6c94f19622d7df4ce33210523cfd149454a39128b57db5553c90ace9b5", "time": "setup" },
+    { "kind": "blocked", "label": "Final blocked PQ request pq4", "amount": 1000000, "tx": null, "time": "setup" },
+    { "kind": "policy", "label": "Policy restored for Commerce OS demo", "amount": 0, "tx": "6bb54af7e1118a90799dc0acb00e794b115a37a2dc68b10094e91d92ee93906a", "time": "setup" },
+    { "kind": "commerce", "label": "Commerce order: 0.10 credits authorized and settled", "amount": 1000000, "tx": "5609473715175fab88482d5a33e78bc4e2cc9b357c873f0fdb44c94de76fed70", "time": "setup" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "guardrail",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agent spend control on Stellar with ML-DSA-65 authorization, x402 payments, instant revocation and a governed Commerce OS",
+  "scripts": {
+    "setup": "npm install --prefix api && npm install --prefix agent && npm install --prefix app && npm install --prefix commerce-api && npm install --prefix commerce && cargo build --release --manifest-path tools/pq-signer/Cargo.toml",
+    "judge:setup": "node scripts/judge-setup.mjs",
+    "contract:test": "cd contracts/policy && cargo test",
+    "contract:build": "cd contracts/policy && stellar contract build",
+    "api": "node api/src/index.mjs",
+    "commerce-api": "node commerce-api/src/index.mjs",
+    "commerce": "npm run dev --prefix commerce",
+    "public-demo": "node public-demo/server.mjs",
+    "build:public": "npm run build --prefix commerce && rm -rf public-demo/public/* && cp -R commerce/dist/* public-demo/public/",
+    "agent": "node agent/src/index.mjs",
+    "restore": "node agent/src/restore.mjs",
+    "dashboard": "npm run dev --prefix app",
+    "build": "npm run build --prefix app && npm run build --prefix commerce",
+    "test": "npm run contract:test && npm test --prefix commerce-api",
+    "smoke": "npm test --prefix commerce-api",
+    "smoke:live": "node scripts/smoke-live.mjs"
+  }
+}

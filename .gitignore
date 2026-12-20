@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+test_snapshots/
+*.log
+*.tsbuildinfo
+.DS_Store
+.guardrail/
+commerce-api/data/
+public-demo/data/
+video/check/
+video2/check/
